@@ -1,101 +1,443 @@
-import Image from "next/image";
+"use client"
+import { useEffect, useState } from 'react';
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const [showForm,setShowForm] = useState(false);{/*useState就是为了修改变量的时候整个页面全部更新*/}
+  const [taskType,setTaskType] = useState('ointment');
+  const [taskDay,setTaskDay] = useState('1');
+  const [taskTime,setTaskTime] = useState('8');
+  const [taskNote,setTaskNote] = useState('')
+  const [tasks,setTasks] = useState([]);
+  const [viewingTask,setViewingTask] = useState(null);
+  useEffect(() => {
+    const savedTasks = localStorage.getItem('seehair-tasks-june');
+    if (savedTasks) {
+      setTasks(JSON.parse(savedTasks));
+    }
+  },[]);
+  return(
+    <div style={{ textAlign: 'center',maxWidth:'800px',margin: '0 auto', padding: '40px'}}>{/*0是上下页边距，auto是自动分配左右页边距。padding是内容内部四周留白*/}
+      <h1 style={{fontSize: '3.5rem',color:'#58c9fb'}}>SeeHair Schedule June</h1>
+      <div style={{ display:'flex',gap:'15px',justifyContent:'center',marginBottom:'30px'}}>
+        <button 
+        onClick={() => setShowForm(true)}
+        style={{padding: '10px 20px',fontSize:'1.2rem',borderRadius: '8px',border:'none',backgroundColor:'#a3e1fd',color:'white',cursor:'point'}}>addEvent</button>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      </div>
+      
+      {showForm && (
+        <div style={{
+          position:'fixed',top:0,left:0,right:0,bottom:0,
+          backgroundColor: 'rgba(0,0,0,0.5)',
+          display: 'flex',justifyContent: 'center',alignItems:'center'}}>
+          <div style={{backgroundColor:'white',padding:'30px',borderRadius:'10px',minWidth: '300px'}}>
+            <h2 style={{marginTop:0}}>setting</h2>
+            <div style={{marginBottom:'20px'}}>
+              <p style={{fontWeight:'bold',marginBottom:'8px'}}>type</p>
+              <div style={{display:'flex',gap:'10px',justifyContent: 'center',alignItems:'center'}}>
+                <button 
+                onClick={() => setTaskType('ointment')}
+                style={{padding: '10px 20px',fontSize:'1rem',borderRadius: '8px',border:'none',cursor:'point',backgroundColor: taskType === 'ointment' ? '#6bc072' : '#E8F5E9',color:taskType === 'ointment' ? 'white' : 'black', cursor:'point'}}>ointment</button>
+                <button 
+                onClick={() => setTaskType('wash')}
+                style={{padding: '10px 20px',fontSize:'1rem',borderRadius: '8px',border:'none',cursor:'point',backgroundColor: taskType === 'wash' ? '#58c9fb' : '#dcedfa',color:taskType === 'wash' ? 'white' : 'black', cursor:'point'}}>wash</button>
+              </div>
+            
+            </div>
+            <div style={{marginBottom:'20px'}}>
+              <p style={{fontWeight:'bold',marginBottom:'8px'}}>date</p>
+              <select 
+                value={taskDay}
+                onChange={(e) => setTaskDay(e.target.value)}
+                style={{ padding:'8px',fontSize:'1rem',borderRadius:'6px',width:'100%'}}>
+                <option value="1">6.1</option>
+                <option value="2">6.2</option>
+                <option value="3">6.3</option>
+                <option value="4">6.4</option>
+                <option value="5">6.5</option>
+                <option value="6">6.6</option>
+                <option value="7">6.7</option>
+                <option value="8">6.8</option>
+                <option value="9">6.9</option>
+                <option value="10">6.10</option> 
+                <option value="11">6.11</option> 
+                <option value="12">6.12</option>
+                <option value="13">6.13</option>
+                <option value="14">6.14</option>
+                <option value="15">6.15</option>
+                <option value="16">6.16</option>
+                <option value="17">6.17</option>
+                <option value="18">6.18</option>
+                <option value="19">6.19</option>
+                <option value="20">6.20</option>
+                <option value="21">6.21</option>
+                <option value="22">6.22</option>
+                <option value="23">6.23</option> 
+                <option value="24">6.24</option>
+                <option value="25">6.25</option>
+                <option value="26">6.26</option>
+                <option value="27">6.27</option>
+                <option value="28">6.28</option>
+                <option value="29">6.29</option>
+                <option value="30">6.30</option>
+
+              </select>
+            </div>
+            <div style={{marginBottom:'20px'}}>
+              <p style={{fontWeight:'bold',marginBottom:'8px'}}>time</p>
+              <select 
+                value={taskTime}
+                onChange={(e) => setTaskTime(e.target.value)}
+                style={{ padding:'8px',fontSize:'1rem',borderRadius:'6px',width:'100%'}}>
+                <option value="8">8:00---9:00</option>
+                <option value="9">9:00---10:00</option>
+                <option value="10">10:00---11:00</option>
+                <option value="11">11:00---12:00</option>
+                <option value="12">12:00---13:00</option>
+                <option value="13">13:00---14:00</option>
+                <option value="14">14:00---15:00</option>
+                <option value="15">15:00---16:00</option>
+                <option value="16">16:00---17:00</option>
+                <option value="17">17:00---18:00</option>
+                <option value="18">18:00---19:00</option>
+                <option value="19">19:00---20:00</option>
+                <option value="20">20:00---21:00</option>
+                <option value="21">21:00---22:00</option>
+                <option value="22">22:00---23:00</option>
+                <option value="23">23:00---24:00</option>
+              </select>
+            </div>
+            <div style={{marginBottom:'20px'}}>
+              <p style={{fontWeight:'bold',marginBottom:'8px'}}>note</p>
+              <input
+                type='text'
+                value={taskNote}
+                onChange={(e) => setTaskNote(e.target.value)}
+                placeholder="近期使用情况"
+                style={{padding:'8px',fontSize:'1rem',borderRadius:'6px',width:'100%',border: '1px solid #ccc'}}
+              />
+            </div>
+            <div style={{display:'flex',gap:'10px',justifyContent: 'center',alignItems:'center'}}>
+              <button
+              onClick={() =>{
+                const newTask = {
+                  type: taskType,
+                  day:taskDay,
+                  time:taskTime,
+                  note:taskNote
+                };
+                const updatedTasks =[...tasks,newTask];
+                setTasks(updatedTasks);
+                localStorage.setItem('seehair-tasks-june',JSON.stringify(updatedTasks));
+                setShowForm(false);
+              }}
+              style={{border:'none', borderRadius: '10px',padding:'8px 16px',cursor:'pointer',backgroundColor:'#71d1fc',color:'white'}}
+              
+            >
+              makesure
+            </button>
+            <button 
+            onClick={() => setShowForm(false)}
+            style={{border:'none', borderRadius: '10px',padding:'8px 16px',cursor:'pointer',backgroundColor:'#71d1fc',color:'white'}}
+              >
+              close
+            </button>
+            </div>
+          </div>
+
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      )}
+      {
+        viewingTask && (
+          <div style={{
+          position:'fixed',top:0,left:0,right:0,bottom:0,
+          backgroundColor: 'rgba(0,0,0,0.5)',
+          display: 'flex',justifyContent: 'center',alignItems:'center'}}>
+            <div style={{backgroundColor:'white',padding:'30px',borderRadius:'10px',width:'300px'}}>
+              <h3 style={{marginTop:0}}>
+                {viewingTask.type === 'ointment' ? 'ointment' : 'wash'}
+              </h3>
+              <p><strong>date:</strong>June. {viewingTask.day}</p>
+              <p><strong>time:</strong>{parseInt(viewingTask.time)}:00---{parseInt(viewingTask.time)+1}:00</p>
+              <p><strong>note:</strong>{viewingTask.note || '无'}</p>
+              <button 
+                onClick={() => {
+                  const updatedTasks = tasks.filter((t, i) => i !== tasks.indexOf(viewingTask));
+                  setTasks(updatedTasks);
+                  localStorage.setItem('seehair-tasks-june', JSON.stringify(updatedTasks));
+                  setViewingTask(null);
+                }}
+                style={{ border:'none', borderRadius: '10px', padding:'8px 16px', cursor:'pointer', backgroundColor:'#ff8282', color:'white', marginRight: '10px' }}
+              >
+                delete
+              </button>
+              <button 
+            onClick={() => setViewingTask(null)}
+            style={{border:'none', borderRadius: '10px',padding:'8px 16px',cursor:'pointer',backgroundColor:'#a3e1fd',color:'white'}}
+              >
+              close
+            </button>
+            </div>
+          </div>
+        )
+      }
+      <div style={{ display: 'flex', gap: '20px',fontSize: '2rem',justifyContent: 'center'}}>
+        <div style={{display: 'flex',flexDirection: 'column', alignItems:'center'}}>{/* alignItems 只有在 display: 'flex' 下才能生效*/}
+          
+          <div style={{ fontWeight: 'bold', marginBottom: '0px',color:'#8ad9fc'}}>Monday</div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>1
+            {tasks.filter(t =>t.day === '1').map((t,i) => (
+              <div key={i} 
+              onClick={() =>setViewingTask(t)}
+              style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                  {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>8
+                        {tasks.filter(t =>t.day === '8').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                  {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>15            
+            {tasks.filter(t =>t.day === '15').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+               {t.time}:00
+              </div>
+            ))}</div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>22            
+            {tasks.filter(t =>t.day === '22').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                  {t.time}:00
+              </div>
+            ))}</div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>29
+            {tasks.filter(t =>t.day === '29').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                  {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}></div>
+        </div>
+        <div style={{display: 'flex',flexDirection: 'column', alignItems:'center'}}>
+          
+          <div style={{ fontWeight: 'bold', marginBottom: '0px',color:'#8ad9fc'}}>Tuesday</div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>2
+                        {tasks.filter(t =>t.day === '2').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                 {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>9
+                        {tasks.filter(t =>t.day === '9').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                 {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>16
+                        {tasks.filter(t =>t.day === '16').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                  {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>23
+                        {tasks.filter(t =>t.day === '23').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                  {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>30
+                        {tasks.filter(t =>t.day === '30').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                  {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}></div>
+        </div>
+        <div style={{display: 'flex',flexDirection: 'column', alignItems:'center'}}>
+          
+          <div style={{ fontWeight: 'bold', marginBottom: '0px',color:'#8ad9fc'}}>Wednesday</div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>3
+                        {tasks.filter(t =>t.day === '3').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>10
+                        {tasks.filter(t =>t.day === '10').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>17
+                        {tasks.filter(t =>t.day === '17').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>24
+                        {tasks.filter(t =>t.day === '24').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                 {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}></div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}></div>
+        </div>
+        <div style={{display: 'flex',flexDirection: 'column', alignItems:'center'}}>
+          
+          <div style={{ fontWeight: 'bold', marginBottom: '0px',color:'#8ad9fc'}}>Thursday</div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>4
+                        {tasks.filter(t =>t.day === '4').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                 {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>11
+                        {tasks.filter(t =>t.day === '11').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>18
+                        {tasks.filter(t =>t.day === '18').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                  {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>25
+                        {tasks.filter(t =>t.day === '25').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}></div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}></div>
+        </div>
+        <div style={{display: 'flex',flexDirection: 'column', alignItems:'center'}}>
+          
+          <div style={{ fontWeight: 'bold', marginBottom: '0px',color:'#8ad9fc'}}>Friday</div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>5
+                        {tasks.filter(t =>t.day === '5').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                 {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>12
+                        {tasks.filter(t =>t.day === '12').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                 {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>19
+                        {tasks.filter(t =>t.day === '19').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>26
+                        {tasks.filter(t =>t.day === '26').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                  {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}></div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}></div>
+        </div>
+        <div style={{display: 'flex',flexDirection: 'column', alignItems:'center'}}>
+          
+          <div style={{ fontWeight: 'bold', marginBottom: '0px',color:'#8ad9fc'}}>Saturday</div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>6
+                        {tasks.filter(t =>t.day === '6').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                  {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>13
+                        {tasks.filter(t =>t.day === '13').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>20
+                        {tasks.filter(t =>t.day === '20').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                  {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>27
+                        {tasks.filter(t =>t.day === '27').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                  {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}></div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}></div>
+        </div>
+        <div style={{display: 'flex',flexDirection: 'column', alignItems:'center'}}>
+          
+          <div style={{ fontWeight: 'bold', marginBottom: '0px',color:'#8ad9fc'}}>Sunday</div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>7
+                        {tasks.filter(t =>t.day === '7').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                 {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>14
+                        {tasks.filter(t =>t.day === '14').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                 {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>21
+                        {tasks.filter(t =>t.day === '21').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}>28
+                        {tasks.filter(t =>t.day === '28').map((t,i) => (
+              <div key={i} onClick={() =>setViewingTask(t)}style={{ fontSize: '0.7rem', backgroundColor: t.type === 'ointment' ? '#C8E6C9' : '#BBDEFB', padding: '2px 4px', borderRadius: '4px', marginTop: '4px',cursor:'pointer'}}>
+                {t.time}:00
+              </div>
+            ))}
+          </div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}></div>
+          <div style={{border: '2px solid #d5f1fe', borderRadius: '10px', padding: '15px', minHeight: '150px', width: '120px',fontSize: '1.5rem'}}></div>
+        </div>
+
+      </div>
+      <a href="/July"
+      style={{textDecoration:'none',display: 'inline-block',marginTop:'20px',border:'none', borderRadius: '10px',padding:'8px 16px',cursor:'pointer',backgroundColor:'#a3e1fd',color:'white'}}
+      >July</a>
+
     </div>
-  );
+  )
 }
